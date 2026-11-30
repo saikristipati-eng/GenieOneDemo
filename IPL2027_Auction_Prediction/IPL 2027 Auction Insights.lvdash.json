@@ -1,0 +1,1970 @@
+{
+  "datasets": [
+    {
+      "name": "bowlers",
+      "displayName": "Bowler Phase Metrics",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT *, SUM(legal_balls_bowled) OVER (PARTITION BY cricsheet_name) AS career_balls FROM ipl2027.main.gold_bowler_phase_metrics",
+        "dimensions": [
+          {
+            "name": "player_name",
+            "expr": "player_name"
+          },
+          {
+            "name": "career_balls",
+            "expr": "career_balls"
+          },
+          {
+            "name": "is_in_2027_auction_pool",
+            "expr": "is_in_2027_auction_pool"
+          },
+          {
+            "name": "derived_role",
+            "expr": "derived_role"
+          },
+          {
+            "name": "country",
+            "expr": "country"
+          },
+          {
+            "name": "api_role",
+            "expr": "api_role"
+          },
+          {
+            "name": "ipl_2026_team_code",
+            "expr": "ipl_2026_team_code"
+          },
+          {
+            "name": "pitch_type",
+            "expr": "pitch_type"
+          },
+          {
+            "name": "match_phase",
+            "expr": "match_phase"
+          }
+        ],
+        "measures": [
+          {
+            "name": "legal_balls",
+            "expr": "SUM(legal_balls_bowled)"
+          },
+          {
+            "name": "runs_conceded",
+            "expr": "SUM(runs_conceded)"
+          },
+          {
+            "name": "wickets",
+            "expr": "SUM(wickets_taken)"
+          },
+          {
+            "name": "economy",
+            "expr": "ROUND(SUM(runs_conceded) * 6.0 / NULLIF(SUM(legal_balls_bowled), 0), 2)"
+          },
+          {
+            "name": "bowling_strike_rate",
+            "expr": "ROUND(SUM(legal_balls_bowled) * 1.0 / NULLIF(SUM(wickets_taken), 0), 1)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "batters",
+      "displayName": "Batter Phase Metrics",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT *, SUM(legal_balls_faced) OVER (PARTITION BY cricsheet_name) AS career_balls FROM ipl2027.main.gold_batter_phase_metrics",
+        "dimensions": [
+          {
+            "name": "player_name",
+            "expr": "player_name"
+          },
+          {
+            "name": "career_balls",
+            "expr": "career_balls"
+          },
+          {
+            "name": "is_in_2027_auction_pool",
+            "expr": "is_in_2027_auction_pool"
+          },
+          {
+            "name": "derived_role",
+            "expr": "derived_role"
+          },
+          {
+            "name": "country",
+            "expr": "country"
+          },
+          {
+            "name": "api_role",
+            "expr": "api_role"
+          },
+          {
+            "name": "ipl_2026_team_code",
+            "expr": "ipl_2026_team_code"
+          },
+          {
+            "name": "pitch_type",
+            "expr": "pitch_type"
+          },
+          {
+            "name": "match_phase",
+            "expr": "match_phase"
+          }
+        ],
+        "measures": [
+          {
+            "name": "balls_faced",
+            "expr": "SUM(legal_balls_faced)"
+          },
+          {
+            "name": "runs",
+            "expr": "SUM(total_runs_scored)"
+          },
+          {
+            "name": "boundaries",
+            "expr": "SUM(boundary_count)"
+          },
+          {
+            "name": "strike_rate",
+            "expr": "ROUND(SUM(total_runs_scored) * 100.0 / NULLIF(SUM(legal_balls_faced), 0), 1)"
+          },
+          {
+            "name": "boundary_pct",
+            "expr": "SUM(boundary_count) * 1.0 / NULLIF(SUM(legal_balls_faced), 0)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "batter_vs_style",
+      "displayName": "Batter vs Bowling Type",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT *, SUM(legal_balls_faced) OVER (PARTITION BY cricsheet_name) AS career_balls FROM ipl2027.main.gold_batter_vs_bowler_style",
+        "dimensions": [
+          {
+            "name": "player_name",
+            "expr": "player_name"
+          },
+          {
+            "name": "career_balls",
+            "expr": "career_balls"
+          },
+          {
+            "name": "is_in_2027_auction_pool",
+            "expr": "is_in_2027_auction_pool"
+          },
+          {
+            "name": "derived_role",
+            "expr": "derived_role"
+          },
+          {
+            "name": "ipl_2026_team_code",
+            "expr": "ipl_2026_team_code"
+          },
+          {
+            "name": "bowling_type",
+            "expr": "bowling_type"
+          },
+          {
+            "name": "match_phase",
+            "expr": "match_phase"
+          }
+        ],
+        "measures": [
+          {
+            "name": "balls_faced",
+            "expr": "SUM(legal_balls_faced)"
+          },
+          {
+            "name": "runs",
+            "expr": "SUM(runs_scored)"
+          },
+          {
+            "name": "dismissals",
+            "expr": "SUM(dismissals)"
+          },
+          {
+            "name": "strike_rate",
+            "expr": "ROUND(SUM(runs_scored) * 100.0 / NULLIF(SUM(legal_balls_faced), 0), 1)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "franchises",
+      "displayName": "Franchises 2027",
+      "config": {
+        "version": "1.1",
+        "source": "ipl2027.main.dim_franchises_2027",
+        "dimensions": [
+          {
+            "name": "team_code",
+            "expr": "team_code"
+          },
+          {
+            "name": "team_name",
+            "expr": "team_name"
+          },
+          {
+            "name": "primary_auction_need",
+            "expr": "primary_auction_need"
+          }
+        ],
+        "measures": [
+          {
+            "name": "remaining_purse_cr",
+            "expr": "SUM(remaining_purse_cr)"
+          },
+          {
+            "name": "retained_count",
+            "expr": "SUM(retained_count)"
+          },
+          {
+            "name": "open_slots",
+            "expr": "SUM(open_slots)"
+          },
+          {
+            "name": "open_overseas_slots",
+            "expr": "SUM(open_overseas_slots)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "auction_pool",
+      "displayName": "Player Pool 2027 (API)",
+      "queryLines": [
+        "SELECT player_name, ipl_2026_team, COALESCE(NULLIF(role, '--'), 'Unknown') AS role, country, is_overseas,\n",
+        "       CASE WHEN is_overseas THEN 1 ELSE 0 END AS overseas_flag,\n",
+        "       CASE WHEN is_new_face THEN 1 ELSE 0 END AS new_face_flag,\n",
+        "       is_new_face, batting_style, bowling_style, first_ipl_season, last_ipl_season,\n",
+        "       career_runs, career_bat_strike_rate, career_wickets, career_economy\n",
+        "FROM ipl2027.main.gold_player_pool_2027"
+      ]
+    },
+    {
+      "name": "new_faces",
+      "displayName": "New Faces",
+      "queryLines": [
+        "SELECT player_name, ipl_2026_team, age, role, country, new_face_category, is_young_star, background_summary\n",
+        "FROM ipl2027.main.gold_new_faces"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Auction Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "overview_header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## IPL 2027 Auction - Player Pool\n",
+                "Player pool = the real IPL 2026 squads from CricketData.org (258 players). Career stats come from Cricsheet ball-by-ball data, 2008-2026.\n",
+                "\n",
+                "**Data restrictions:** the official 2027 auction registration list (~1,200 players) and auction prices are not available from the API. Franchise purses and open slots are hand-entered demo values."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_purse",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "franchises",
+                  "fields": [
+                    {
+                      "name": "purse",
+                      "expression": "MEASURE(`remaining_purse_cr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "title": "Total Purse Remaining (INR Cr, demo)",
+                "showTitle": true
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "purse",
+                  "displayName": "Purse (Cr)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_slots",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "franchises",
+                  "fields": [
+                    {
+                      "name": "slots",
+                      "expression": "MEASURE(`open_slots`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "title": "Open Squad Slots (demo)",
+                "showTitle": true
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "slots",
+                  "displayName": "Open slots"
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_pool_players",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "auction_pool",
+                  "fields": [
+                    {
+                      "name": "players",
+                      "expression": "COUNT(`player_name`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "title": "Players in Pool",
+                "showTitle": true
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "players",
+                  "displayName": "Players"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_pool_value",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "auction_pool",
+                  "fields": [
+                    {
+                      "name": "overseas",
+                      "expression": "SUM(`overseas_flag`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "title": "Overseas Players in Pool",
+                "showTitle": true
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "overseas",
+                  "displayName": "Overseas"
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "purse_by_team",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "franchises",
+                  "fields": [
+                    {
+                      "name": "team_code",
+                      "expression": "`team_code`"
+                    },
+                    {
+                      "name": "purse",
+                      "expression": "MEASURE(`remaining_purse_cr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Remaining Purse by Franchise (INR Cr, demo)",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "team_code",
+                  "displayName": "Franchise",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "purse"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "purse",
+                  "displayName": "Remaining purse (Cr)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "slots_by_team",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "franchises",
+                  "fields": [
+                    {
+                      "name": "team_code",
+                      "expression": "`team_code`"
+                    },
+                    {
+                      "name": "open_slots",
+                      "expression": "MEASURE(`open_slots`)"
+                    },
+                    {
+                      "name": "open_overseas_slots",
+                      "expression": "MEASURE(`open_overseas_slots`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Open Slots vs Overseas Slots (demo)",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "team_code",
+                  "displayName": "Franchise",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "open_slots"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "open_slots",
+                      "displayName": "Open slots"
+                    },
+                    {
+                      "fieldName": "open_overseas_slots",
+                      "displayName": "Open overseas slots"
+                    }
+                  ]
+                }
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "franchise_needs",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "franchises",
+                  "fields": [
+                    {
+                      "name": "team_code",
+                      "expression": "`team_code`"
+                    },
+                    {
+                      "name": "team_name",
+                      "expression": "`team_name`"
+                    },
+                    {
+                      "name": "primary_auction_need",
+                      "expression": "`primary_auction_need`"
+                    },
+                    {
+                      "name": "purse",
+                      "expression": "MEASURE(`remaining_purse_cr`)"
+                    },
+                    {
+                      "name": "open_slots",
+                      "expression": "MEASURE(`open_slots`)"
+                    },
+                    {
+                      "name": "open_overseas_slots",
+                      "expression": "MEASURE(`open_overseas_slots`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Franchise Needs (demo values)",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "team_code",
+                    "displayName": "Code"
+                  },
+                  {
+                    "fieldName": "team_name",
+                    "displayName": "Franchise"
+                  },
+                  {
+                    "fieldName": "primary_auction_need",
+                    "displayName": "Primary need"
+                  },
+                  {
+                    "fieldName": "purse",
+                    "displayName": "Purse (Cr)"
+                  },
+                  {
+                    "fieldName": "open_slots",
+                    "displayName": "Open slots"
+                  },
+                  {
+                    "fieldName": "open_overseas_slots",
+                    "displayName": "Overseas slots"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "pool_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "auction_pool",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "ipl_2026_team",
+                      "expression": "`ipl_2026_team`"
+                    },
+                    {
+                      "name": "role",
+                      "expression": "`role`"
+                    },
+                    {
+                      "name": "country",
+                      "expression": "`country`"
+                    },
+                    {
+                      "name": "career_runs",
+                      "expression": "`career_runs`"
+                    },
+                    {
+                      "name": "career_bat_strike_rate",
+                      "expression": "`career_bat_strike_rate`"
+                    },
+                    {
+                      "name": "career_wickets",
+                      "expression": "`career_wickets`"
+                    },
+                    {
+                      "name": "career_economy",
+                      "expression": "`career_economy`"
+                    },
+                    {
+                      "name": "is_new_face",
+                      "expression": "`is_new_face`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Player Pool (IPL 2026 squads, CricketData.org)",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "player_name",
+                    "displayName": "Player"
+                  },
+                  {
+                    "fieldName": "ipl_2026_team",
+                    "displayName": "2026 team"
+                  },
+                  {
+                    "fieldName": "role",
+                    "displayName": "Role"
+                  },
+                  {
+                    "fieldName": "country",
+                    "displayName": "Country"
+                  },
+                  {
+                    "fieldName": "career_runs",
+                    "displayName": "IPL runs"
+                  },
+                  {
+                    "fieldName": "career_bat_strike_rate",
+                    "displayName": "Bat SR"
+                  },
+                  {
+                    "fieldName": "career_wickets",
+                    "displayName": "IPL wickets"
+                  },
+                  {
+                    "fieldName": "career_economy",
+                    "displayName": "Economy"
+                  },
+                  {
+                    "fieldName": "is_new_face",
+                    "displayName": "New face"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "new_faces_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "new_faces",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "ipl_2026_team",
+                      "expression": "`ipl_2026_team`"
+                    },
+                    {
+                      "name": "age",
+                      "expression": "`age`"
+                    },
+                    {
+                      "name": "new_face_category",
+                      "expression": "`new_face_category`"
+                    },
+                    {
+                      "name": "background_summary",
+                      "expression": "`background_summary`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "New Faces - no IPL deliveries yet (profiles from CricketData.org)",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "player_name",
+                    "displayName": "Player"
+                  },
+                  {
+                    "fieldName": "ipl_2026_team",
+                    "displayName": "2026 team"
+                  },
+                  {
+                    "fieldName": "age",
+                    "displayName": "Age"
+                  },
+                  {
+                    "fieldName": "new_face_category",
+                    "displayName": "Category"
+                  },
+                  {
+                    "fieldName": "background_summary",
+                    "displayName": "Background"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 31,
+            "width": 12,
+            "height": 9
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "bowlers_page",
+      "displayName": "Bowlers",
+      "layout": [
+        {
+          "widget": {
+            "name": "bowl_phase_filter",
+            "queries": [
+              {
+                "name": "phase_domain",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "match_phase",
+                      "expression": "`match_phase`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "title": "Match Phase",
+                "showTitle": true
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "match_phase",
+                    "queryName": "phase_domain",
+                    "displayName": "Match Phase"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bowl_pitch_filter",
+            "queries": [
+              {
+                "name": "pitch_domain",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "pitch_type",
+                      "expression": "`pitch_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "title": "Pitch Type",
+                "showTitle": true
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "pitch_type",
+                    "queryName": "pitch_domain",
+                    "displayName": "Pitch Type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bowl_team_filter",
+            "queries": [
+              {
+                "name": "team_domain",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "ipl_2026_team_code",
+                      "expression": "`ipl_2026_team_code`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "title": "2026 Team",
+                "showTitle": true
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "ipl_2026_team_code",
+                    "queryName": "team_domain",
+                    "displayName": "2026 Team"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bowl_economy",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "economy",
+                      "expression": "MEASURE(`economy`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Bowler', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 300"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Economy - Pool Bowlers, min 300 career balls (lower is better)",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "player_name",
+                  "displayName": "Player",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 15
+                    },
+                    "sort": {
+                      "by": "measure",
+                      "measure": {
+                        "fieldName": "economy"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "economy",
+                  "displayName": "Economy",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bowl_wickets_phase",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "match_phase",
+                      "expression": "`match_phase`"
+                    },
+                    {
+                      "name": "wickets",
+                      "expression": "MEASURE(`wickets`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Bowler', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 300"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Wickets by Phase - Pool Bowlers",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "player_name",
+                  "displayName": "Player",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 15
+                    },
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "wickets"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "wickets",
+                  "displayName": "Wickets",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "match_phase",
+                  "displayName": "Phase",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Powerplay",
+                        "color": "#2272B4"
+                      },
+                      {
+                        "value": "Middle",
+                        "color": "#3A9D5D"
+                      },
+                      {
+                        "value": "Death",
+                        "color": "#C0392B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "mark": {
+                "layout": "stack"
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bowl_economy_phase",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "match_phase",
+                      "expression": "`match_phase`"
+                    },
+                    {
+                      "name": "economy",
+                      "expression": "MEASURE(`economy`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Bowler', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 300"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Economy by Phase - Pool Bowlers",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "player_name",
+                  "displayName": "Player",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 12
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "economy",
+                  "displayName": "Economy",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "match_phase",
+                  "displayName": "Phase",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Powerplay",
+                        "color": "#2272B4"
+                      },
+                      {
+                        "value": "Middle",
+                        "color": "#3A9D5D"
+                      },
+                      {
+                        "value": "Death",
+                        "color": "#C0392B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bowl_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "bowlers",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "api_role",
+                      "expression": "`api_role`"
+                    },
+                    {
+                      "name": "ipl_2026_team_code",
+                      "expression": "`ipl_2026_team_code`"
+                    },
+                    {
+                      "name": "legal_balls",
+                      "expression": "MEASURE(`legal_balls`)"
+                    },
+                    {
+                      "name": "wickets",
+                      "expression": "MEASURE(`wickets`)"
+                    },
+                    {
+                      "name": "economy",
+                      "expression": "MEASURE(`economy`)"
+                    },
+                    {
+                      "name": "bowling_strike_rate",
+                      "expression": "MEASURE(`bowling_strike_rate`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Bowler', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 120"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Pool Bowlers - Career Summary (min 120 balls)",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "player_name",
+                    "displayName": "Player"
+                  },
+                  {
+                    "fieldName": "api_role",
+                    "displayName": "Role (API)"
+                  },
+                  {
+                    "fieldName": "ipl_2026_team_code",
+                    "displayName": "2026 team"
+                  },
+                  {
+                    "fieldName": "legal_balls",
+                    "displayName": "Balls"
+                  },
+                  {
+                    "fieldName": "wickets",
+                    "displayName": "Wickets"
+                  },
+                  {
+                    "fieldName": "economy",
+                    "displayName": "Economy"
+                  },
+                  {
+                    "fieldName": "bowling_strike_rate",
+                    "displayName": "Strike rate"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "batters_page",
+      "displayName": "Batters",
+      "layout": [
+        {
+          "widget": {
+            "name": "bat_phase_filter",
+            "queries": [
+              {
+                "name": "phase_domain_bat",
+                "query": {
+                  "datasetName": "batters",
+                  "fields": [
+                    {
+                      "name": "match_phase",
+                      "expression": "`match_phase`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "phase_domain_style",
+                "query": {
+                  "datasetName": "batter_vs_style",
+                  "fields": [
+                    {
+                      "name": "match_phase",
+                      "expression": "`match_phase`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "title": "Match Phase",
+                "showTitle": true
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "match_phase",
+                    "queryName": "phase_domain_bat",
+                    "displayName": "Match Phase"
+                  },
+                  {
+                    "fieldName": "match_phase",
+                    "queryName": "phase_domain_style",
+                    "displayName": "Match Phase"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bat_pitch_filter",
+            "queries": [
+              {
+                "name": "pitch_domain",
+                "query": {
+                  "datasetName": "batters",
+                  "fields": [
+                    {
+                      "name": "pitch_type",
+                      "expression": "`pitch_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "title": "Pitch Type (not applied to heatmap)",
+                "showTitle": true
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "pitch_type",
+                    "queryName": "pitch_domain",
+                    "displayName": "Pitch Type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bat_team_filter",
+            "queries": [
+              {
+                "name": "team_domain_bat",
+                "query": {
+                  "datasetName": "batters",
+                  "fields": [
+                    {
+                      "name": "ipl_2026_team_code",
+                      "expression": "`ipl_2026_team_code`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "team_domain_style",
+                "query": {
+                  "datasetName": "batter_vs_style",
+                  "fields": [
+                    {
+                      "name": "ipl_2026_team_code",
+                      "expression": "`ipl_2026_team_code`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "title": "2026 Team",
+                "showTitle": true
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "ipl_2026_team_code",
+                    "queryName": "team_domain_bat",
+                    "displayName": "2026 Team"
+                  },
+                  {
+                    "fieldName": "ipl_2026_team_code",
+                    "queryName": "team_domain_style",
+                    "displayName": "2026 Team"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bat_strike_rate",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "batters",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "strike_rate",
+                      "expression": "MEASURE(`strike_rate`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Batter', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 300"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Strike Rate - Pool Batters, min 300 career balls",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "player_name",
+                  "displayName": "Player",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 15
+                    },
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "strike_rate"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "strike_rate",
+                  "displayName": "Strike rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bat_runs_phase",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "batters",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "match_phase",
+                      "expression": "`match_phase`"
+                    },
+                    {
+                      "name": "runs",
+                      "expression": "MEASURE(`runs`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Batter', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 300"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Runs by Phase - Pool Batters",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "player_name",
+                  "displayName": "Player",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 15
+                    },
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "runs"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "runs",
+                  "displayName": "Runs",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "match_phase",
+                  "displayName": "Phase",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Powerplay",
+                        "color": "#2272B4"
+                      },
+                      {
+                        "value": "Middle",
+                        "color": "#3A9D5D"
+                      },
+                      {
+                        "value": "Death",
+                        "color": "#C0392B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "mark": {
+                "layout": "stack"
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bat_vs_style_heatmap",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "batter_vs_style",
+                  "fields": [
+                    {
+                      "name": "bowling_type",
+                      "expression": "`bowling_type`"
+                    },
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "strike_rate",
+                      "expression": "MEASURE(`strike_rate`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Batter', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 1000"
+                    },
+                    {
+                      "expression": "`bowling_type` IN ('Right-arm pace', 'Left-arm pace', 'Off-spin', 'Leg-spin', 'Left-arm spin')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "heatmap",
+              "frame": {
+                "title": "Strike Rate vs Bowling Type - Pool Batters, 1000+ career balls",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "bowling_type",
+                  "displayName": "Bowling type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "player_name",
+                  "displayName": "Player",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "color": {
+                  "fieldName": "strike_rate",
+                  "displayName": "Strike rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "widget": {
+            "name": "bat_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "batters",
+                  "fields": [
+                    {
+                      "name": "player_name",
+                      "expression": "`player_name`"
+                    },
+                    {
+                      "name": "api_role",
+                      "expression": "`api_role`"
+                    },
+                    {
+                      "name": "ipl_2026_team_code",
+                      "expression": "`ipl_2026_team_code`"
+                    },
+                    {
+                      "name": "balls_faced",
+                      "expression": "MEASURE(`balls_faced`)"
+                    },
+                    {
+                      "name": "runs",
+                      "expression": "MEASURE(`runs`)"
+                    },
+                    {
+                      "name": "strike_rate",
+                      "expression": "MEASURE(`strike_rate`)"
+                    },
+                    {
+                      "name": "boundary_pct",
+                      "expression": "MEASURE(`boundary_pct`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_in_2027_auction_pool` IN (true)"
+                    },
+                    {
+                      "expression": "`derived_role` IN ('Batter', 'All-Rounder')"
+                    },
+                    {
+                      "expression": "`career_balls` >= 60"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Pool Batters - Career Summary (min 60 balls)",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "player_name",
+                    "displayName": "Player"
+                  },
+                  {
+                    "fieldName": "api_role",
+                    "displayName": "Role (API)"
+                  },
+                  {
+                    "fieldName": "ipl_2026_team_code",
+                    "displayName": "2026 team"
+                  },
+                  {
+                    "fieldName": "balls_faced",
+                    "displayName": "Balls"
+                  },
+                  {
+                    "fieldName": "runs",
+                    "displayName": "Runs"
+                  },
+                  {
+                    "fieldName": "strike_rate",
+                    "displayName": "Strike rate"
+                  },
+                  {
+                    "fieldName": "boundary_pct",
+                    "displayName": "Boundary %",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "genieSpace": {
+      "overrideId": "01f1e98d788a1a719fd2858c8d2c1df0",
+      "enablementMode": "ENABLED"
+    }
+  }
+}
